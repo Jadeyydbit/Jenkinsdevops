@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SE Marksheet</title>
+  <style>
+    /* Background & Color Styling */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #2c3e50;
+      min-height: 100vh;
+    }
+
+    /* Header Styles */
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin: 0 0 10px 0;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .header p {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Container Styling */
+    .marksheet-container {
+      max-width: 1200px;
+      margin: 0 auto 30px;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Table Styling with CSS3 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    th {
+      border: 2px solid #667eea;
+      padding: 15px 8px;
+      text-align: center;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    td {
+      border: 1px solid #ecf0f1;
+      padding: 12px 8px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    /* Alternating row colors */
+    tbody tr:nth-child(odd) {
+      background-color: #f8f9fa;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #fff;
+    }
+
+    /* Row hover effect */
+    tbody tr:hover {
+      background-color: #e8f0fe;
+      box-shadow: inset 0 0 10px rgba(102, 126, 234, 0.1);
+    }
+
+    /* Course name styling */
+    .course-name {
+      font-weight: 600;
+      text-align: left;
+      color: #2c3e50;
+    }
+
+    /* SR number styling */
+    .sr-no {
+      font-weight: 700;
+      color: #667eea;
+      width: 50px;
+    }
+
+    /* Footer row styling */
+    .footer-row {
+      background: linear-gradient(90deg, #f5f7fa 0%, #eceff1 100%);
+      font-weight: 700;
+      border-top: 3px solid #667eea;
+    }
+
+    .footer-row td {
+      border: 1px solid #bdc3c7;
+      padding: 15px 8px;
+      text-align: left;
+      color: #2c3e50;
+    }
+
+    .remark {
+      color: #27ae60;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .sgpi {
+      color: #2980b9;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Button Container */
+    .button-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    /* Link Styling */
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      .header {
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .marksheet-container {
+        padding: 15px;
+      }
+
+      table {
+        font-size: 0.85rem;
+      }
+
+      th {
+        padding: 10px 5px;
+        font-size: 0.75rem;
+      }
+
+      td {
+        padding: 8px 5px;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Second Year Marksheet</h1>
+    <p>Don Bosco Institute of Technology, Kurla (W), Mumbai 400 070</p>
+  </div>
+
+  <div class="marksheet-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Sr No</th>
+          <th>Course Name</th>
+          <th>Credits</th>
+          <th colspan="2">ESE</th>
+          <th colspan="2">IA</th>
+          <th colspan="2">Total</th>
+          <th>Grades</th>
+          <th>Pointers</th>
+        </tr>
+        <tr>
+          <th></th>
+          <th></th>
+          <th></th>
+          <th>Min</th>
+          <th>Obtained</th>
+          <th>Min</th>
+          <th>Obtained</th>
+          <th>Max</th>
+          <th>Obtained</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sr-no">1</td>
+          <td class="course-name">Maths IV</td>
+          <td>4</td>
+          <td>32</td>
+          <td>61</td>
+          <td>8</td>
+          <td>16</td>
+          <td>100</td>
+          <td>77</td>
+          <td>A</td>
+          <td>9</td>
+        </tr>
+        <tr>
+          <td class="sr-no">2</td>
+          <td class="course-name">Computer Networks</td>
+          <td>3</td>
+          <td>32</td>
+          <td>55</td>
+          <td>8</td>
+          <td>16</td>
+          <td>100</td>
+          <td>71</td>
+          <td>A</td>
+          <td>9</td>
+        </tr>
+        <tr>
+          <td class="sr-no">3</td>
+          <td class="course-name">Operating System</td>
+          <td>4</td>
+          <td>32</td>
+          <td>48</td>
+          <td>8</td>
+          <td>13</td>
+          <td>100</td>
+          <td>61</td>
+          <td>B</td>
+          <td>8</td>
+        </tr>
+        <tr>
+          <td class="sr-no">4</td>
+          <td class="course-name">Automata Theory</td>
+          <td>3</td>
+          <td>32</td>
+          <td>37</td>
+          <td>8</td>
+          <td>17</td>
+          <td>100</td>
+          <td>54</td>
+          <td>C</td>
+          <td>7</td>
+        </tr>
+        <tr>
+          <td class="sr-no">5</td>
+          <td class="course-name">Computer Organisation and Architecture</td>
+          <td>3</td>
+          <td>32</td>
+          <td>53</td>
+          <td>8</td>
+          <td>16</td>
+          <td>100</td>
+          <td>69</td>
+          <td>A</td>
+          <td>9</td>
+        </tr>
+        <tr class="footer-row">
+          <td colspan="3"><span class="remark">Remark: SUCCESSFUL</span></td>
+          <td colspan="3"><span class="sgpi">SGPI: 6.2</span></td>
+          <td colspan="5">Marks Obtained: 550 / 775</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="button-container">
+    <a href="./1.html">
+      <button>Go Back</button>
+    </a>
+  </div>
+</body>
+</html>
